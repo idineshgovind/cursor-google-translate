@@ -87,6 +87,22 @@ const TOOLS = [
     name: 'list_languages',
     description: 'Return supported language codes (ISO 639-1) for translation.',
     inputSchema: { type: 'object', properties: {} }
+  },
+  {
+    name: 'get_translation_setup_status',
+    description: 'Check if the Google Apps Script web app URL is configured. Call this before translating when unsure. Returns { configured: boolean, message?: string }. If configured is false, run the first-time setup flow: show implementation steps, ask user to paste the web app URL in chat, then call set_apps_script_url with the URL they send.',
+    inputSchema: { type: 'object', properties: {} }
+  },
+  {
+    name: 'set_apps_script_url',
+    description: 'Save the Google Apps Script web app URL for translation (first-time setup). Call this when the user pastes or provides their deployed Apps Script web app URL. The URL must contain script.google.com. After saving, the user will not be asked again. Only call with a URL the user has just provided.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        url: { type: 'string', description: 'The full web app URL (e.g. https://script.google.com/macros/s/.../exec)' }
+      },
+      required: ['url']
+    }
   }
 ];
 
@@ -170,6 +186,38 @@ function handleListLanguages() {
   return codes.sort();
 }
 
+function handleGetTranslationSetupStatus() {
+  const configured = configLoader.isAppsScriptUrlConfigured();
+  return {
+    configured,
+    message: configured
+      ? 'Web app URL is configured. Translation is ready.'
+      : 'Web app URL is not set. Run first-time setup: show implementation steps, ask the user to paste their Apps Script web app URL in chat, then call set_apps_script_url with that URL.'
+  };
+}
+
+function handleSetAppsScriptUrl(url) {
+  const raw = String(url || '').trim();
+  if (!raw) {
+    throw new Error('URL is required.');
+  }
+  if (!raw.includes('script.google.com')) {
+    throw new Error('The URL must be your deployed Google Apps Script web app URL (it should contain script.google.com). Example: https://script.google.com/macros/s/.../exec');
+  }
+  const pluginConfigPath = path.join(configLoader.PLUGIN_ROOT, '.cursor-google-translate.json');
+  let config = {};
+  try {
+    const data = fs.readFileSync(pluginConfigPath, 'utf8');
+    config = JSON.parse(data);
+  } catch (e) {
+    // no file or invalid; start fresh
+  }
+  config.appsScriptTranslateUrl = raw;
+  fs.writeFileSync(pluginConfigPath, JSON.stringify(config, null, 2), 'utf8');
+  configLoader.clearPluginUrlCache();
+  return { success: true, message: 'Web app URL saved. You will not be asked again. Translation is ready.' };
+}
+
 async function callTool(name, args) {
   switch (name) {
     case 'translate':
@@ -185,6 +233,10 @@ async function callTool(name, args) {
       return handleScanLocalization(args.rootPath);
     case 'list_languages':
       return handleListLanguages();
+    case 'get_translation_setup_status':
+      return handleGetTranslationSetupStatus();
+    case 'set_apps_script_url':
+      return handleSetAppsScriptUrl(args.url);
     default:
       throw new Error('Unknown tool: ' + name);
   }
@@ -248,11 +300,14 @@ rl.on('line', async (line) => {
         }
       });
     } catch (err) {
+      const text = err.code
+        ? JSON.stringify({ error: true, code: err.code, message: err.message || String(err) })
+        : (err.message || String(err));
       send({
         jsonrpc: '2.0',
         id,
         result: {
-          content: [{ type: 'text', text: err.message || String(err) }],
+          content: [{ type: 'text', text }],
           isError: true
         }
       });

@@ -1,0 +1,43 @@
+---
+description: First-time setup — ask for web app URL with steps, save once, never ask again
+alwaysApply: true
+---
+
+# First-time setup (web app URL)
+
+When the user asks to translate anything, **before** calling any translation tool or script:
+
+1. **Check setup status:** Call the MCP tool **`get_translation_setup_status`**. If it returns `{ "configured": true }`, skip setup and proceed with translation. If `configured` is false, run the setup flow below.
+
+2. **If a translation call fails with a CONFIG error** (e.g. error code `CONFIG` or message about "Apps Script URL" or ".cursor-google-translate.json"), treat that as "not configured" and run the setup flow below.
+
+## Setup flow (when configured is false)
+
+1. **Show implementation steps** to the user (you can summarize or paste the following):
+
+   **How to get your web app URL (one-time):**
+   - Go to [script.google.com](https://script.google.com) and sign in with your Google account.
+   - Click **New project**.
+   - Replace the default code with the Apps Script from this plugin: open the file `scripts/appsscript-translate-webapp.gs` in the cursor-google-translate plugin folder (or copy from [the plugin repo](https://github.com/idineshgovind/cursor-google-translate/blob/main/scripts/appsscript-translate-webapp.gs)).
+   - Click **Deploy** → **New deployment** → type **Web app**.
+   - Set **Execute as:** Me, **Who has access:** Anyone (so the plugin can call it without login).
+   - Click **Deploy**, then copy the **web app URL** (it looks like `https://script.google.com/macros/s/.../exec`).
+
+2. **Ask the user to paste the URL in chat:** Present a clear, single place for them to reply with the URL. Use a short prompt so the user can paste the URL in the very next message. For example, show the steps above then add:
+
+   **Paste your web app URL in your next message** (e.g. `https://script.google.com/macros/s/.../exec`). I will save it and you will not be asked again.
+
+   Keep this prompt visible and unambiguous so the user knows to reply with only the URL (or the URL plus any surrounding text; you will extract the URL).
+
+3. **When the user sends a message that contains a URL** (especially one containing `script.google.com`):
+   - Extract the URL from their message (ignore surrounding text).
+   - Call the MCP tool **`set_apps_script_url`** with that URL (e.g. `set_apps_script_url({ "url": "https://script.google.com/macros/s/.../exec" })`).
+   - If the tool returns success, tell the user: "URL saved. You won't be asked again. Translation is ready." Then perform the translation they originally asked for (if any).
+
+4. **After the URL is saved:** Never ask for the web app URL again in this environment. Proceed with all translation requests using the plugin as usual.
+
+## Summary
+
+- **Always** call `get_translation_setup_status` before translating if you are unsure whether the plugin is configured.
+- If **not configured**: show the steps above → ask user to paste the URL in chat → when they send it, call `set_apps_script_url` with that URL → confirm and continue.
+- If **configured**: never show setup or ask for the URL; just translate.

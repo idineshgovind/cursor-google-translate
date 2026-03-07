@@ -16,5 +16,6 @@
     "i18n",
     "localization",
     "cursor-plugin"
-  ]
+  ],
+  "logo": "assets/logo.svg"
 }

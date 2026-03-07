@@ -53,6 +53,8 @@ Do this once after cloning so the plugin can reach the translation backend:
    ```
    (This file is in `.gitignore` and is never committed.)
 
+   **Alternatively (in Cursor):** If the plugin's MCP server is enabled, you can skip creating the file manually. The first time you ask the agent to translate something, it will show you these same steps and ask you to **paste the web app URL in chat**. Reply with your URL (e.g. `https://script.google.com/macros/s/.../exec`); the agent will save it and you will not be asked again.
+
 After this, install dependencies and the plugin as below. You only need to repeat these steps when you clone on a new machine.
 
 ---
@@ -92,6 +94,8 @@ cursor-google-translate/
 │   └── plugin.json
 ├── .mcp.json
 ├── .cursor-google-translate.json.example
+├── assets/
+│   └── logo.svg               # Plugin logo (marketplace)
 ├── .cache/                    # scan cache, run stats (optional)
 ├── config/
 │   └── languages.json         # Language code → name for reports
@@ -359,6 +363,17 @@ Use ISO 639-1 codes (e.g. `en`, `ta`, `hi`, `fr`, `de`, `ja`, `ko`, `zh-cn`, `es
 - **Developer workflows:** CI templates and generate-ci-config; framework adapters and auto-detection; language preview; localization graph; confidence scoring; translation lock and conflict detection; doc generator; review-translations; knowledge base; core/adapters/parsers/scripts layout.
 
 After installing and restarting Cursor, translation requests should trigger the plugin (MCP tools, scripts, or commands) rather than direct AI translation.
+
+---
+
+## Publishing to the marketplace
+
+To submit this plugin to the Cursor marketplace:
+
+1. **Test locally** – Follow [docs/LOCAL_TESTING.md](docs/LOCAL_TESTING.md) and run the plugin from a local install.
+2. **Push to a public Git repository** – Ensure the repo is public and includes the plugin (this repo).
+3. **Submit** – Go to [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish) and submit your repository URL.
+4. **Checklist** – Use the [Cursor submission checklist](https://cursor.com/docs/reference/plugins#submitting-a-plugin): valid manifest, README, logo (optional), frontmatter on rules/skills/agents/commands, relative paths only.
 
 ---
 

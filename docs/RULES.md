@@ -1,6 +1,6 @@
 # Cursor rules and behavior
 
-This document summarizes how the cursor-google-translate plugin rules and markdown files guide the AI.
+This document summarizes how the cursor-google-translate plugin rules and markdown files guide the AI. (Rules index; rule files themselves are in `rules/*.mdc`.)
 
 ## Rules (`.cursor-plugin` / plugin rules)
 

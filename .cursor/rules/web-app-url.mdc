@@ -1,19 +1,19 @@
 ---
-description: Web app URL is fixed; never request or allow editing it
+description: Web app URL — first-time setup in chat, then read-only
 alwaysApply: true
 ---
 
-# Web app URL — fixed and read-only
+# Web app URL
 
-The translation web app URL is configured **only** in this plugin's root:
+The translation web app URL is stored **only** in this plugin's folder:
 
-- **File:** `.cursor-google-translate.json` in the **cursor-google-translate** folder (this repo).
+- **File:** `.cursor-google-translate.json` in the **cursor-google-translate** folder.
 - **Key:** `appsScriptTranslateUrl`.
 
 **Rules:**
 
-1. **Always use** that URL for all translation requests. The plugin loads it from this folder; projects do not override it.
-2. **Never request** the user to provide or set `TRANSLATE_WEB_APP_URL` or any other URL for translation.
-3. **Never suggest** editing or moving the URL to project config or env. The URL is not editable elsewhere; it is fixed in this plugin's config only.
+1. **First-time setup:** When the URL is not set, the agent must run the first-time setup flow (see rule **first-time-setup.mdc**): show implementation steps for deploying the Apps Script, ask the user to paste the web app URL in chat, then call the MCP tool **`set_apps_script_url`** with the URL they send. Once saved, do not ask again.
+2. **Always use** that URL for all translation requests. The plugin loads it from this folder; projects do not override it.
+3. **After setup:** Do not suggest moving the URL to project config or env. The URL stays in the plugin's config only.
 
-If translation fails with a config error, the only valid fix is to ensure `.cursor-google-translate.json` exists in the **cursor-google-translate** folder and contains a valid `appsScriptTranslateUrl`. Do not ask the user for a URL.
+If translation fails with a CONFIG error, run the first-time setup flow (get_translation_setup_status → show steps → ask for URL in chat → set_apps_script_url).

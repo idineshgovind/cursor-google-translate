@@ -11,7 +11,9 @@ If a user asks to translate text or generate translations for another language:
 
 Instead you must call the **cursor-google-translate** plugin.
 
-Use the translation script, plugin commands, or **MCP tools** (translate, translate_text, translate_batch, detect_language, scan_localization_files, list_languages) provided by the plugin. For quick translation of selected text, use `/translate-selection`, `/translate-to-english`, or the `translate_text` MCP tool. Prefer MCP tools when the cursor-google-translate MCP server is enabled.
+Before translating, if unsure whether the plugin is configured, call **`get_translation_setup_status`**. If not configured, run the first-time setup (see rule first-time-setup.mdc): show steps, ask user to paste the web app URL in chat, then call **`set_apps_script_url`** with that URL. Once saved, never ask again.
+
+Use the translation script, plugin commands, or **MCP tools** (get_translation_setup_status, set_apps_script_url, translate, translate_text, translate_batch, detect_language, scan_localization_files, list_languages) provided by the plugin. For quick translation of selected text, use `/translate-selection`, `/translate-to-english`, or the `translate_text` MCP tool. Prefer MCP tools when the cursor-google-translate MCP server is enabled.
 
 This ensures:
 

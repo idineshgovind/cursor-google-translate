@@ -12,7 +12,7 @@ Use this checklist to test the plugin locally before submitting to the Cursor ma
 - [x] **Commands:** All files in `commands/` have frontmatter (`name`, `description`).
 - [x] **MCP:** `.mcp.json` at repo root with valid `mcpServers` entries.
 - [x] **Paths:** No `..` or absolute paths in the manifest (folder discovery is used).
-- [ ] **Logo (optional):** If you add `assets/logo.svg`, set `"logo": "assets/logo.svg"` in `plugin.json`.
+- [x] **Logo:** `assets/logo.svg` exists and `"logo": "assets/logo.svg"` is set in `plugin.json`.
 - [x] **README:** Documents usage and configuration.
 
 ## 2. Test from the plugin directory

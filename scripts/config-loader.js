@@ -45,6 +45,17 @@ function loadPluginAppsScriptUrl() {
   return cachedPluginUrl;
 }
 
+/** Clear the cached plugin URL so the next load re-reads from disk (e.g. after saving via set_apps_script_url). */
+function clearPluginUrlCache() {
+  cachedPluginUrl = null;
+}
+
+/** True if the plugin has a non-empty appsScriptTranslateUrl configured. */
+function isAppsScriptUrlConfigured() {
+  const url = loadPluginAppsScriptUrl();
+  return Boolean(url && String(url).trim());
+}
+
 function loadConfig(rootDir) {
   const root = path.resolve(rootDir || process.cwd());
   const cached = configCacheByRoot.get(root);
@@ -101,4 +112,13 @@ function shouldIgnoreKey(key, ignorePatterns) {
   });
 }
 
-module.exports = { loadConfig, shouldIgnoreKey, isLockedKey, getMaxLengthForKey, DEFAULT_CONFIG };
+module.exports = {
+  loadConfig,
+  shouldIgnoreKey,
+  isLockedKey,
+  getMaxLengthForKey,
+  DEFAULT_CONFIG,
+  clearPluginUrlCache,
+  isAppsScriptUrlConfigured,
+  PLUGIN_ROOT
+};

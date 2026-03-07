@@ -19,7 +19,7 @@ echo "Installing $PLUGIN_NAME to $TARGET ..."
 # 1. Copy plugin files (including lib and package.json for translation)
 rm -rf "$TARGET"
 mkdir -p "$TARGET" "$HOME/.claude/plugins"
-for dir in .cursor-plugin .cursor commands skills scripts lib rules agents .cache parsers config memory glossary ci-templates adapters knowledge-base core providers; do
+for dir in .cursor-plugin .cursor commands skills scripts lib rules agents assets .cache parsers config memory glossary ci-templates adapters knowledge-base core providers; do
   [[ -d "$REPO_ROOT/$dir" ]] && cp -R "$REPO_ROOT/$dir" "$TARGET/"
 done
 [[ -f "$REPO_ROOT/package.json" ]] && cp "$REPO_ROOT/package.json" "$TARGET/"

@@ -13,6 +13,17 @@ Use this skill whenever:
 * documentation translation is requested
 * codebase strings require localization
 
+## First-time setup (web app URL)
+
+Before translating, ensure the plugin is configured:
+
+- Call **`get_translation_setup_status`** (MCP). If `configured` is false:
+  1. Show the user how to get the web app URL: go to script.google.com → New project → paste the plugin’s `scripts/appsscript-translate-webapp.gs` → Deploy as web app → Anyone → copy the web app URL.
+  2. Ask the user to **paste that URL in the next message** (e.g. "Paste your web app URL below:").
+  3. When they send a URL (containing `script.google.com`), call **`set_apps_script_url`** with that URL.
+  4. Confirm "URL saved. You won’t be asked again." and proceed with translation.
+- If `configured` is true, or after saving the URL, **never ask for the URL again**.
+
 ## Process
 
 1. **Identify** the source text.
