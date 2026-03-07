@@ -1,0 +1,33 @@
+---
+description: Detect language resource files when translations are requested
+alwaysApply: true
+---
+
+# i18n detection
+
+When the user asks to translate text in a project:
+
+**Search the repository** for language resource files such as:
+
+**Android:**
+* `strings.xml`
+* `values-xx` folders
+
+**Web:**
+* `i18n.json`
+* `locales/*.json`
+
+**iOS:**
+* `Localizable.strings`
+
+**General:**
+* `*.po`
+* `*.yaml`
+* `*.json`
+* `*.properties`
+
+When such files are found:
+
+Use **cursor-google-translate** to generate translations.
+
+Insert the translated values into the correct language files.

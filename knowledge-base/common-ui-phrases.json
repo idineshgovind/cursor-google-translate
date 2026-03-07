@@ -1,0 +1,15 @@
+{
+  "Login": { "ta": "உள்நுழை", "hi": "लॉग इन करें", "fr": "Connexion" },
+  "Logout": { "ta": "வெளியேறு", "hi": "लॉग आउट", "fr": "Déconnexion" },
+  "Save": { "ta": "சேமி", "hi": "सहेजें", "fr": "Enregistrer" },
+  "Cancel": { "ta": "ரத்து", "hi": "रद्द करें", "fr": "Annuler" },
+  "Submit": { "ta": "சமர்ப்பி", "hi": "जमा करें", "fr": "Soumettre" },
+  "Close": { "ta": "மூடு", "hi": "बंद करें", "fr": "Fermer" },
+  "Back": { "ta": "பின்செல்", "hi": "वापस", "fr": "Retour" },
+  "Next": { "ta": "அடுத்தது", "hi": "अगला", "fr": "Suivant" },
+  "Previous": { "ta": "முந்தைய", "hi": "पिछला", "fr": "Précédent" },
+  "Search": { "ta": "தேடு", "hi": "खोजें", "fr": "Rechercher" },
+  "Settings": { "ta": "அமைப்புகள்", "hi": "सेटिंग्स", "fr": "Paramètres" },
+  "Account": { "ta": "கணக்கு", "hi": "खाता", "fr": "Compte" },
+  "Product": { "ta": "தயாரிப்பு", "hi": "उत्पाद", "fr": "Produit" }
+}

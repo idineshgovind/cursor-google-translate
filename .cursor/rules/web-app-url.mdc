@@ -1,0 +1,19 @@
+---
+description: Web app URL is fixed; never request or allow editing it
+alwaysApply: true
+---
+
+# Web app URL — fixed and read-only
+
+The translation web app URL is configured **only** in this plugin's root:
+
+- **File:** `.cursor-google-translate.json` in the **cursor-google-translate** folder (this repo).
+- **Key:** `appsScriptTranslateUrl`.
+
+**Rules:**
+
+1. **Always use** that URL for all translation requests. The plugin loads it from this folder; projects do not override it.
+2. **Never request** the user to provide or set `TRANSLATE_WEB_APP_URL` or any other URL for translation.
+3. **Never suggest** editing or moving the URL to project config or env. The URL is not editable elsewhere; it is fixed in this plugin's config only.
+
+If translation fails with a config error, the only valid fix is to ensure `.cursor-google-translate.json` exists in the **cursor-google-translate** folder and contains a valid `appsScriptTranslateUrl`. Do not ask the user for a URL.

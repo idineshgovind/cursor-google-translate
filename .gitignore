@@ -1,0 +1,17 @@
+node_modules/
+
+# Local config (clone and add your own; see README)
+.cursor-google-translate.json
+
+# Optional MCP HTTP config (example is committed)
+.mcp-http.json
+
+# Caches and local data
+.cache/
+translation-history/
+memory/translation-memory.json
+
+# Logs
+*.log
+.env
+.env.local

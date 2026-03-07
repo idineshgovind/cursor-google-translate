@@ -1,0 +1,11 @@
+{
+  "name": "cursor-google-translate",
+  "version": "1.0.0",
+  "description": "Translate text in Cursor using Google Translate",
+  "private": true,
+  "dependencies": {
+    "got": "^6.3.0",
+    "google-translate-token": "latest",
+    "safe-eval": "^0.3.0"
+  }
+}

@@ -1,0 +1,14 @@
+# Localization pipeline - GitLab CI
+# Copy to .gitlab-ci.yml or merge into existing. Use /generate-ci-config to copy into project.
+stages:
+  - localize
+
+localization:
+  stage: localize
+  image: node:20
+  script:
+    - npm install --omit=dev
+    - node scripts/auto-localize.js . --ci
+  only:
+    - main
+  allow_failure: false

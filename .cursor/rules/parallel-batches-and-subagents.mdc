@@ -1,0 +1,18 @@
+---
+description: Run any number of translation batches and subagents in parallel unless the user limits it
+alwaysApply: true
+---
+
+# Parallel batches and subagents
+
+When using the cursor-google-translate plugin for translations (e.g. `translate_batch`, MCP tools, or translation subagents):
+
+1. **Run as many batches in parallel as needed.** Do not cap the number of concurrent translation batches (e.g. at 5). Invoke one batch per target language in parallel so that all requested languages are translated in the same turn when possible.
+
+2. **Run as many subagents at a time as the task requires.** Do not limit how many subagents run concurrently. Use as many parallel subagent invocations as there are independent tasks (e.g. one per language or per group of languages).
+
+3. **Only limit when:**
+   - The **user explicitly says** to run a limited number at a time (e.g. "run 5 at a time"), or
+   - The **user asks for fewer languages** than the full set — then only run batches/subagents for those requested languages.
+
+Default behavior: maximize parallelism (all languages, all batches, all subagents in one go) unless the user specifies otherwise.

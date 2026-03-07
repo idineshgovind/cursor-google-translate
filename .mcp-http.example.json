@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "cursor-google-translate": {
+      "url": "http://127.0.0.1:31999/mcp",
+      "auth": {
+        "CLIENT_ID": "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+      }
+    }
+  }
+}

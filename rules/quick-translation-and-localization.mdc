@@ -1,0 +1,41 @@
+---
+description: Quick translation (selection) and parallel multi-language localization
+alwaysApply: false
+---
+
+# Quick translation and localization
+
+## Quick translation (selected text)
+
+When the user **selects or highlights text** and wants it translated:
+
+1. Use **plugin commands** (do not translate yourself):
+   * `/translate-selection [lang]` – e.g. `/translate-selection ta` for Tamil
+   * `/translate-selection [lang] --replace` – translate and **replace** the selection in the editor
+   * `/translate-to-english` – translate selection to English
+   * `/detect-language` – detect language of selected text (e.g. "Detected language: French")
+
+2. Or use **MCP tool** `translate_text(text, targetLanguage)` when quick translation is needed.
+
+3. Always call the plugin script or MCP; never output your own translation. Output format:
+   ```
+   Original:
+   <source>
+
+   <Language>:
+   <translation>
+   ```
+
+## Multi-language localization (parallel)
+
+When running **full localization** (e.g. `/translate-i18n`, `/localize-repo`, or `node scripts/localize-missing.js`):
+
+* The plugin processes **each target language in parallel** (e.g. ta, fr, ja, de at the same time).
+* Within each language, missing keys and plurals are also translated in parallel.
+* Use the plugin; do not implement your own localization loop. This gives faster response when multiple languages are requested.
+
+## Summary
+
+* **Selected text** → `/translate-selection`, `/translate-to-english`, or `translate_text` MCP tool.
+* **Detect language** → `/detect-language` or `detect_language` MCP tool.
+* **Full localization** → Use plugin commands/scripts; languages run in parallel automatically.

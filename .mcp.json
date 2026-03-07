@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cursor-google-translate": {
+      "command": "node",
+      "args": ["scripts/mcp-server.js"]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+---
+description: Enforce usage of cursor-google-translate plugin for all translation tasks
+alwaysApply: true
+---
+
+# Translation enforcement
+
+If a user asks to translate text or generate translations for another language:
+
+**DO NOT translate directly.**
+
+Instead you must call the **cursor-google-translate** plugin.
+
+Use the translation script, plugin commands, or **MCP tools** (translate, translate_text, translate_batch, detect_language, scan_localization_files, list_languages) provided by the plugin. For quick translation of selected text, use `/translate-selection`, `/translate-to-english`, or the `translate_text` MCP tool. Prefer MCP tools when the cursor-google-translate MCP server is enabled.
+
+This ensures:
+
+* consistent translations
+* real Google Translate output
+* no hallucinated translations
+
+Examples where the plugin must be used:
+
+* translating UI strings
+* translating comments
+* translating documentation
+* generating i18n files
+* translating codebase content
+* translating resource files
+
+Always route translation requests through the plugin.

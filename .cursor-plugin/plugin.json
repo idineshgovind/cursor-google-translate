@@ -1,0 +1,20 @@
+{
+  "name": "cursor-google-translate",
+  "displayName": "Google Translator",
+  "version": "1.0.0",
+  "description": "Translate text directly inside Cursor using Google Translate and insert the translated result into your codebase.",
+  "author": {
+    "name": "Dinesh G",
+    "email": "contact@dineshdev.com"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/idineshgovind/cursor-google-translate",
+  "homepage": "https://github.com/idineshgovind/cursor-google-translate",
+  "keywords": [
+    "translation",
+    "google-translate",
+    "i18n",
+    "localization",
+    "cursor-plugin"
+  ]
+}

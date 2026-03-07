@@ -1,0 +1,14 @@
+{
+  "sourceLanguage": "en",
+  "targetLanguages": ["ta", "hi", "fr"],
+  "ignoreKeys": ["debug_*", "internal_*"],
+  "placeholderPatterns": ["%s", "%d", "%1$s", "{variable}", "${variable}"],
+  "lockedKeys": ["app_name", "company_name"],
+  "fallbackLanguage": "en",
+  "maxLength": {
+    "button": 20,
+    "label": 40
+  },
+  "deterministic": false,
+  "offlineMode": false
+}

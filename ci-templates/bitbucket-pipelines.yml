@@ -1,0 +1,13 @@
+# Localization pipeline - Bitbucket Pipelines
+# Copy to bitbucket-pipelines.yml or use /generate-ci-config
+pipelines:
+  branches:
+    main:
+      - step:
+          name: Localization
+          image: node:20
+          script:
+            - npm install --omit=dev
+            - node scripts/auto-localize.js . --ci
+          artifacts:
+            - "**"
